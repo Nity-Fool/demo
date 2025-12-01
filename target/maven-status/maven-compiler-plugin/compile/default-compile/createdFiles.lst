@@ -1,0 +1,6 @@
+module-info.class
+com\example\RegistrationData.class
+com\example\App.class
+com\example\ConfirmationController.class
+com\example\SampleController.class
+com\example\RegistrationController.class

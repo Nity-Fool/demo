@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.shape.Rectangle?>
+
+<VBox alignment="TOP_CENTER" spacing="0.0" style="-fx-background-color: linear-gradient(to bottom, #f5f7fa 0%, #c3cfe2 100%);" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.RegistrationController">
+   <padding>
+      <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+   </padding>
+   <children>
+      <!-- Header Section -->
+      <VBox alignment="CENTER" spacing="5.0" style="-fx-background-color: white; -fx-background-radius: 10 10 0 0; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+         <padding>
+            <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
+         </padding>
+         <children>
+            <Label text="Registration Form" style="-fx-text-fill: #2c3e50;">
+               <font>
+                  <Font name="System Bold" size="28.0" />
+               </font>
+            </Label>
+            <Label text="Please fill in all the required information" style="-fx-text-fill: #7f8c8d; -fx-font-size: 13px;" />
+            <Separator prefWidth="300.0">
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </Separator>
+         </children>
+      </VBox>
+      
+      <!-- Form Section -->
+      <VBox spacing="18.0" style="-fx-background-color: white; -fx-background-radius: 0 0 10 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+         <padding>
+            <Insets bottom="30.0" left="40.0" right="40.0" top="25.0" />
+         </padding>
+         <children>
+            <!-- First Name -->
+            <VBox spacing="5.0">
+               <children>
+                  <Label text="First Name" style="-fx-font-weight: bold; -fx-text-fill: #34495e;">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="firstNameField" promptText="Enter first name" prefWidth="400.0" style="-fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5; -fx-padding: 8;">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </TextField>
+               </children>
+            </VBox>
+            
+            <!-- Last Name -->
+            <VBox spacing="5.0">
+               <children>
+                  <Label text="Last Name" style="-fx-font-weight: bold; -fx-text-fill: #34495e;">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="lastNameField" promptText="Enter last name" prefWidth="400.0" style="-fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5; -fx-padding: 8;">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </TextField>
+               </children>
+            </VBox>
+            
+            <!-- Gender -->
+            <VBox spacing="8.0">
+               <children>
+                  <Label text="Gender" style="-fx-font-weight: bold; -fx-text-fill: #34495e;">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </Label>
+                  <HBox spacing="30.0" style="-fx-padding: 5;">
+                     <children>
+                        <RadioButton fx:id="maleRadio" text="Male" style="-fx-font-size: 13px;">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="genderGroup" />
+                           </toggleGroup>
+                        </RadioButton>
+                        <RadioButton fx:id="femaleRadio" text="Female" toggleGroup="$genderGroup" style="-fx-font-size: 13px;" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            
+            <!-- Mobile -->
+            <VBox spacing="5.0">
+               <children>
+                  <Label text="Mobile" style="-fx-font-weight: bold; -fx-text-fill: #34495e;">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="mobileField" promptText="Enter mobile number" prefWidth="400.0" style="-fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5; -fx-padding: 8;">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </TextField>
+               </children>
+            </VBox>
+            
+            <!-- Address -->
+            <VBox spacing="5.0">
+               <children>
+                  <Label text="Address" style="-fx-font-weight: bold; -fx-text-fill: #34495e;">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </Label>
+                  <TextArea fx:id="addressArea" promptText="Enter your full address" prefHeight="90.0" prefWidth="400.0" wrapText="true" style="-fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5;">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </TextArea>
+               </children>
+            </VBox>
+            
+            <!-- Buttons -->
+            <HBox spacing="15.0" alignment="CENTER">
+               <VBox.margin>
+                  <Insets top="15.0" />
+               </VBox.margin>
+               <children>
+                  <Button text="SUBMIT" onAction="#handleSubmit" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand; -fx-padding: 10 30 10 30; -fx-font-size: 14px;" onMouseEntered="#onSubmitHover" onMouseExited="#onSubmitExit" />
+                  <Button text="RESET" onAction="#handleReset" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand; -fx-padding: 10 30 10 30; -fx-font-size: 14px;" />
+                  <Button text="VIEW SAMPLE" onAction="#handleViewSample" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand; -fx-padding: 10 30 10 30; -fx-font-size: 14px;" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</VBox>
